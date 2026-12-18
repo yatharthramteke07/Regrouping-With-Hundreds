@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function ColumnLayout({
   operandA,
   operandB,
@@ -32,16 +30,35 @@ export default function ColumnLayout({
   const labels = { h: 'H', t: 'T', o: 'O' };
 
   return (
-    <div 
+    <div
       className="column-layout-container"
       style={{
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: 'row',
         alignItems: 'center',
-        margin: '16px 0',
-        position: 'relative'
+        justifyContent: 'center',
+        margin: '12px 0',
+        position: 'relative',
       }}
     >
+      {/* Operator symbol aligned with Operand B row outside bordered grid */}
+      <div style={{
+        width: '28px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginRight: '6px',
+        paddingTop: '72px',
+        fontSize: '26px',
+        fontWeight: '900',
+        color: 'var(--color-simulate)',
+        fontFamily: "'Fredoka One', Nunito, sans-serif",
+        flexShrink: 0,
+      }}>
+        {mode === 'add' ? '+' : '–'}
+      </div>
+
       {/* Table grid */}
       <div style={{
         display: 'grid',
@@ -84,6 +101,9 @@ export default function ColumnLayout({
             {columns.map((col) => {
               const isBorrowed = borrowedFrom[col];
               const isGained = borrowedTo[col];
+              const origDigit = Number(aDigits[col] || 0);
+              const adjustedDigit = origDigit - (isBorrowed ? 1 : 0) + (isGained ? 10 : 0);
+              const showAdjusted = isBorrowed || isGained;
               return (
                 <div
                   key={`borrow-${col}`}
@@ -92,16 +112,25 @@ export default function ColumnLayout({
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '13px',
+                    fontSize: '14px',
                     fontWeight: 'bold',
                     backgroundColor: 'rgba(0, 0, 0, 0.25)',
                     borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
                     borderRight: col !== 'o' ? '1px solid rgba(255, 255, 255, 0.06)' : 'none',
-                    color: '#ef4444'
+                    fontFamily: 'Courier New, monospace',
+                    color: isGained ? '#10b981' : '#fbbf24'
                   }}
                 >
-                  {isBorrowed && <span style={{ textDecoration: 'line-through', opacity: 0.6 }}>{col === 'h' ? aDigits.h : aDigits.t}</span>}
-                  {isGained && <span style={{ marginLeft: '4px', color: '#10b981' }}>+10</span>}
+                  {showAdjusted && (
+                    <span style={{
+                      backgroundColor: isGained ? 'rgba(16, 185, 129, 0.18)' : 'rgba(251, 191, 36, 0.15)',
+                      border: `1px solid ${isGained ? '#10b981' : '#fbbf24'}`,
+                      padding: '1px 6px',
+                      borderRadius: '6px',
+                    }}>
+                      {adjustedDigit}
+                    </span>
+                  )}
                 </div>
               );
             })}
@@ -149,7 +178,7 @@ export default function ColumnLayout({
 
         {/* Operand A Row */}
         {columns.map((col) => {
-          const isBorrowed = mode === 'sub' && borrowedFrom[col];
+          const isReplaced = mode === 'sub' && (borrowedFrom[col] || borrowedTo[col]);
           return (
             <div
               key={`opA-${col}`}
@@ -160,13 +189,13 @@ export default function ColumnLayout({
                 justifyContent: 'center',
                 fontSize: '28px',
                 fontWeight: '700',
-                color: isBorrowed ? '#64748b' : '#ffffff',
-                textDecoration: isBorrowed ? 'line-through' : 'none',
+                color: isReplaced ? '#64748b' : '#ffffff',
+                textDecoration: isReplaced ? 'line-through' : 'none',
                 borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
                 borderRight: col !== 'o' ? '1px solid rgba(255, 255, 255, 0.06)' : 'none',
                 fontFamily: 'Courier New, monospace',
                 position: 'relative',
-                opacity: isBorrowed ? 0.6 : 1
+                opacity: isReplaced ? 0.6 : 1
               }}
             >
               {aDigits[col]}
@@ -193,18 +222,6 @@ export default function ColumnLayout({
                 position: 'relative'
               }}
             >
-              {col === 'h' && (
-                <div style={{
-                  position: 'absolute',
-                  left: '-40px',
-                  fontSize: '24px',
-                  fontWeight: 'bold',
-                  color: 'var(--color-simulate)',
-                  fontFamily: "'Nunito', sans-serif"
-                }}>
-                  {mode === 'add' ? '+' : '–'}
-                </div>
-              )}
               {bDigits[col]}
             </div>
           );

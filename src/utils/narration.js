@@ -22,9 +22,9 @@ export function storyPanelNarration(panelId) {
 
 export function simulateStationIntro(stationIndex) {
   const intros = {
-    0: [instruct("Drag the hundreds, tens, and ones blocks into the columns. Watch what happens when a column has more than nine!")],
-    1: [instruct("Great borrowing! Now type your answer in the column. Start from the ones.")], // Wait, this fits Station B
-    2: [instruct("Now let's try borrowing. When the ones column does not have enough, we borrow a ten from next door.")] // Abstract Station C
+    0: [instruct("Explore Base-10 blocks! Combine blocks to add and regroup ten into one, or borrow and click blocks to subtract.")],
+    1: [instruct("Welcome to the guided column method! Follow each step from the ones column to the hundreds column.")],
+    2: [instruct("Check your work with inverse operations! Use subtraction to check addition, and addition to check subtraction.")]
   };
   return intros[stationIndex] || [];
 }

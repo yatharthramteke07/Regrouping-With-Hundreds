@@ -1,4 +1,4 @@
-({ label, aspectRatio = '16/9', minHeight = '200px' }) {
+export default function ImagePlaceholder({ label, aspectRatio = '16/9', minHeight = '200px' }) {
   return (
     <div
       className="image-placeholder-box"

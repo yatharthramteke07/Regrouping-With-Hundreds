@@ -3,7 +3,6 @@ import { usePageNarration } from '../../hooks/useAudio';
 import { STORY_PANELS } from '../../data/storyContent';
 import { storyPanelNarration } from '../../utils/narration';
 import { cleanupAudio } from '../../utils/audioManager';
-import Mascot from '../shared/Mascot';
 
 export default function StoryPhase({ audioEnabled, onComplete }) {
   const [currentPanelIndex, setCurrentPanelIndex] = useState(0);
@@ -47,9 +46,11 @@ export default function StoryPhase({ audioEnabled, onComplete }) {
       justifyContent: 'space-around',
       height: '100%',
       width: '100%',
-      padding: '0 var(--space-md)',
+      padding: '4px var(--space-md)',
       boxSizing: 'border-box',
-      overflow: 'hidden',
+      overflowY: 'auto',
+      overflowX: 'hidden',
+      gap: '10px',
     }}>
 
       {/* Progress Bar & Counter Header */}
@@ -90,39 +91,16 @@ export default function StoryPhase({ audioEnabled, onComplete }) {
       </div>
 
       {/* Main Glass Card (Split 2-Column) */}
-      <div style={{
-        display: 'flex',
-        width: '100%',
-        maxWidth: '880px',
-        backgroundColor: 'rgba(30, 20, 60, 0.55)',
-        border: '1.5px solid rgba(255, 255, 255, 0.15)',
-        borderRadius: '24px',
-        padding: 'clamp(16px, 2.5vh, 26px)',
-        gap: 'clamp(16px, 2.5vh, 26px)',
-        boxSizing: 'border-box',
-        boxShadow: '0 14px 44px rgba(0, 0, 0, 0.4)',
-        flexShrink: 0,
-      }}>
+      <div className="story-card">
         {/* Left Column — Story Graphic Image */}
-        <div style={{
-          flex: '0 0 44%',
-          borderRadius: '20px',
-          overflow: 'hidden',
-          backgroundColor: 'rgba(12, 4, 36, 0.65)',
-          border: '1.5px solid rgba(255, 255, 255, 0.12)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          boxShadow: '0 10px 28px rgba(0,0,0,0.35)',
-          minHeight: 'clamp(200px, 30vh, 260px)',
-        }}>
+        <div className="story-image-frame">
           <img
             src={`/assets/${currentPanel.placeholder}`}
             alt={currentPanel.placeholderLabel || 'Story graphic'}
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
+              objectFit: 'contain',
               display: 'block',
             }}
           />
@@ -253,11 +231,20 @@ export default function StoryPhase({ audioEnabled, onComplete }) {
         {/* Pagination Dots */}
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
           {STORY_PANELS.map((_, i) => (
-            <div
+            <button
               key={i}
+              type="button"
+              aria-label={`Go to story panel ${i + 1}`}
+              onClick={() => {
+                cleanupAudio();
+                setCurrentPanelIndex(i);
+              }}
               style={{
-                width: i === currentPanelIndex ? '12px' : '10px',
-                height: i === currentPanelIndex ? '12px' : '10px',
+                width: i === currentPanelIndex ? '14px' : '10px',
+                height: i === currentPanelIndex ? '14px' : '10px',
+                padding: 0,
+                border: 'none',
+                cursor: 'pointer',
                 borderRadius: '50%',
                 backgroundColor: i === currentPanelIndex ? '#fbbf24' : 'rgba(255, 255, 255, 0.3)',
                 boxShadow: i === currentPanelIndex ? '0 0 12px rgba(251, 191, 36, 0.7)' : 'none',

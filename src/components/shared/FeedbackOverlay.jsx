@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * Centered popup card feedback — scaled up for Grade 2 readability.
  * Both correct & incorrect show a single "Next →" button that advances

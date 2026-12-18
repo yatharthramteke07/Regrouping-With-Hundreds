@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import ProgressMap from './components/ProgressMap';
 import IntroScreen from './components/IntroScreen';
 import WonderPhase from './components/phases/WonderPhase';
@@ -8,6 +8,7 @@ import PlayPhase from './components/phases/PlayPhase';
 import ReflectPhase from './components/phases/ReflectPhase';
 import CompleteScreen from './components/CompleteScreen';
 import { cleanupAudio } from './utils/audioManager';
+import { checkBadges } from './utils/badgeEngine';
 import './App.css';
 
 const INITIAL_STATE = {
@@ -16,71 +17,81 @@ const INITIAL_STATE = {
   maxStreak: 0,
   badges: [],
   phaseComplete: {
-    wonder:   false,
-    story:    false,
+    wonder: false,
+    story: false,
     simulate: false,
-    play:     false,
-    reflect:  false,
+    play: false,
+    reflect: false,
   },
   simStationsComplete: [false, false, false],
   worldScores: Array(10).fill(null),
-  worldStars:  Array(10).fill(null),
+  worldStars: Array(10).fill(null),
   doubleReGroupFirstTry: false,
 };
 
+function withCheckedBadges(state) {
+  const nb = checkBadges(state);
+  if (!nb.length) return state;
+  return { ...state, badges: [...state.badges, ...nb] };
+}
+
+function createFreshState() {
+  try {
+    window.localStorage.clear();
+  } catch { /* ignore */ }
+  return {
+    ...INITIAL_STATE,
+    phaseComplete: { ...INITIAL_STATE.phaseComplete },
+    simStationsComplete: [...INITIAL_STATE.simStationsComplete],
+    worldScores: [...INITIAL_STATE.worldScores],
+    worldStars: [...INITIAL_STATE.worldStars],
+    badges: [],
+  };
+}
+
 function App() {
   const [phase, setPhase] = useState('intro');
-  const [gameState, setGameState] = useState(INITIAL_STATE);
+  const [gameState, setGameState] = useState(() => createFreshState());
   const [audioEnabled, setAudioEnabled] = useState(true);
-
-  // Always reset progress and wipe saved sessions whenever user enters the module
-  useEffect(() => {
-    try {
-      window.localStorage.clear();
-    } catch { /* ignore */ }
-    setGameState(INITIAL_STATE);
-  }, []);
 
   const changePhase = (nextPhase) => {
     cleanupAudio();
-    // If returning to intro, reset all progress fresh for the next run
     if (nextPhase === 'intro') {
-      try { window.localStorage.clear(); } catch { /* ignore */ }
-      setGameState(INITIAL_STATE);
+      setGameState(createFreshState());
     }
     setPhase(nextPhase);
   };
 
-  // Reset session state and return to intro
   const handleReset = () => {
-    try { window.localStorage.clear(); } catch { /* ignore */ }
-    setGameState(INITIAL_STATE);
+    setGameState(createFreshState());
     changePhase('intro');
   };
 
-  // Always start fresh from wonder phase with zero progress
   const handleStart = () => {
-    try { window.localStorage.clear(); } catch { /* ignore */ }
-    setGameState(INITIAL_STATE);
+    setGameState(createFreshState());
     changePhase('wonder');
   };
 
-  // ── Phase completion handlers (strict sequence) ──────────────────────────
+  // ── Phase completion handlers ──────────────────────────────────────────
 
   const handleCompleteWonder = () => {
-    setGameState((prev) => ({
-      ...prev,
-      phaseComplete: { ...prev.phaseComplete, wonder: true },
-    }));
+    setGameState((prev) =>
+      withCheckedBadges({
+        ...prev,
+        phaseComplete: { ...prev.phaseComplete, wonder: true },
+      })
+    );
     cleanupAudio();
-    setPhase('story');          // ALWAYS goes to story next
+    setPhase('story');
   };
 
   const handleCompleteStory = () => {
-    setGameState((prev) => ({
-      ...prev,
-      phaseComplete: { ...prev.phaseComplete, story: true },
-    }));
+    setGameState((prev) =>
+      withCheckedBadges({
+        ...prev,
+        phaseComplete: { ...prev.phaseComplete, story: true },
+      })
+    );
     cleanupAudio();
     setPhase('simulate');
   };
@@ -89,59 +100,58 @@ function App() {
     setGameState((prev) => {
       const nextStations = [...prev.simStationsComplete];
       nextStations[stationIdx] = true;
-      return { ...prev, simStationsComplete: nextStations };
+      return withCheckedBadges({ ...prev, simStationsComplete: nextStations });
     });
   };
 
   const handleCompleteSimulatePhase = () => {
-    setGameState((prev) => ({
-      ...prev,
-      phaseComplete: { ...prev.phaseComplete, simulate: true },
-    }));
+    setGameState((prev) =>
+      withCheckedBadges({
+        ...prev,
+        phaseComplete: { ...prev.phaseComplete, simulate: true },
+      })
+    );
     changePhase('play');
   };
 
   const handleCompletePlayPhase = () => {
-    setGameState((prev) => ({
-      ...prev,
-      phaseComplete: { ...prev.phaseComplete, play: true },
-    }));
+    setGameState((prev) =>
+      withCheckedBadges({
+        ...prev,
+        phaseComplete: { ...prev.phaseComplete, play: true },
+      })
+    );
     changePhase('reflect');
   };
 
   const handleCompleteReflectPhase = () => {
-    setGameState((prev) => ({
-      ...prev,
-      phaseComplete: { ...prev.phaseComplete, reflect: true },
-    }));
+    setGameState((prev) =>
+      withCheckedBadges({
+        ...prev,
+        phaseComplete: { ...prev.phaseComplete, reflect: true },
+      })
+    );
     changePhase('complete');
   };
 
-  const showHeader      = phase !== 'intro';
+  const showHeader = phase !== 'intro';
   const showResetFooter = phase !== 'intro' && phase !== 'complete' && phase !== 'reflect';
 
   return (
     <div className="app-container">
       {/* Floating background numbers */}
       <div className="floating-bg-container">
-        <span className="floating-bg-item" style={{ top: '4%', left:  '2%', fontSize: '76px', opacity: 0.1, animationDelay:   '0s' }}>50</span>
-        <span className="floating-bg-item" style={{ top: '5%', left: '15%', fontSize: '88px', opacity: 0.1, animationDelay:  '-4s' }}>3</span>
-        <span className="floating-bg-item" style={{ top: '4%', right: '14%', fontSize: '64px', opacity: 0.1, animationDelay:  '-8s' }}>1015</span>
-        <span className="floating-bg-item" style={{ top: '5%', right: '5%', fontSize: '88px', opacity: 0.1, animationDelay:  '-2s' }}>5</span>
-        <span className="floating-bg-item" style={{ top: '65%', left: '12%', fontSize: '44px', opacity: 0.05, animationDelay:  '-8s' }}>200</span>
-        <span className="floating-bg-item" style={{ top: '75%', left: '85%', fontSize: '64px', opacity: 0.05, animationDelay:  '-2s' }}>999</span>
+        <span className="floating-bg-item" style={{ top: '4%', left: '2%', fontSize: '76px', opacity: 0.1, animationDelay: '0s' }}>50</span>
+        <span className="floating-bg-item" style={{ top: '5%', left: '15%', fontSize: '88px', opacity: 0.1, animationDelay: '-4s' }}>3</span>
+        <span className="floating-bg-item" style={{ top: '4%', right: '14%', fontSize: '64px', opacity: 0.1, animationDelay: '-8s' }}>1015</span>
+        <span className="floating-bg-item" style={{ top: '5%', right: '5%', fontSize: '88px', opacity: 0.1, animationDelay: '-2s' }}>5</span>
+        <span className="floating-bg-item" style={{ top: '65%', left: '12%', fontSize: '44px', opacity: 0.05, animationDelay: '-8s' }}>200</span>
+        <span className="floating-bg-item" style={{ top: '75%', left: '85%', fontSize: '64px', opacity: 0.05, animationDelay: '-2s' }}>999</span>
       </div>
 
       {/* Header — hidden completely on intro phase */}
       {showHeader && (
-        <header className="glass-header" style={{
-          display: 'grid',
-          gridTemplateColumns: '120px 1fr 120px',
-          alignItems: 'center',
-          padding: '8px 20px',
-          width: '100%',
-          boxSizing: 'border-box',
-        }}>
+        <header className="glass-header app-header">
           {/* Left: Home Button */}
           <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
             <button type="button" onClick={() => changePhase('intro')} className="btn-icon-glass">
@@ -151,7 +161,7 @@ function App() {
           </div>
 
           {/* Center: ProgressMap with Mute Button directly beside nav bar */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0 }}>
             <ProgressMap
               currentPhase={phase}
               phaseComplete={gameState.phaseComplete}
@@ -222,7 +232,7 @@ function App() {
 
       {/* Reset footer */}
       {showResetFooter && (
-        <footer style={{ padding: '12px 24px', display: 'flex', justifyContent: 'center', position: 'sticky', bottom: 0, zIndex: 40 }}>
+        <footer style={{ padding: '8px 24px 10px', display: 'flex', justifyContent: 'center', flexShrink: 0, zIndex: 40 }}>
           <button type="button" onClick={handleReset} className="btn-reset-footer">
             Reset Lesson Progress
           </button>

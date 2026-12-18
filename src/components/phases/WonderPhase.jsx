@@ -43,7 +43,8 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
         flexDirection: 'column',
         justifyContent: 'space-around',
         alignItems: 'center',
-        overflow: 'hidden',
+        overflowY: 'auto',
+        overflowX: 'hidden',
         boxSizing: 'border-box'
       }}
     >
@@ -64,9 +65,21 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
         🔮 Wonder Hook
       </h2>
 
-      {/* Mascot */}
-      <div style={{ display: 'flex', justifyContent: 'center', flexShrink: 0 }}>
+      {/* Mascot + Toy Shop Illustration */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', flexWrap: 'wrap', flexShrink: 0 }}>
         <Mascot mood={isCounting ? 'curious' : count >= 833 ? 'happy' : 'thinking'} />
+        <img
+          src="/assets/WONDER_TOYSHOP.jpg"
+          alt="Oliver's cosmic toy shop with Base-10 blocks"
+          style={{
+            height: 'clamp(90px, 16vh, 145px)',
+            aspectRatio: '16 / 9',
+            objectFit: 'cover',
+            borderRadius: '16px',
+            border: '2px solid rgba(250, 204, 21, 0.45)',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+          }}
+        />
       </div>
 
       {/* Counter panel */}
@@ -83,14 +96,6 @@ export default function WonderPhase({ audioEnabled, onComplete }) {
         boxSizing: 'border-box',
         flexShrink: 0,
       }}>
-        <div style={{
-          fontSize: 'clamp(36px, 6vh, 64px)',
-          animation: isCounting ? 'shake 0.3s infinite' : 'none',
-          filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.5))',
-          lineHeight: 1,
-        }}>
-          🧱
-        </div>
 
         <div style={{
           fontFamily: "'Fredoka One', Nunito, sans-serif",

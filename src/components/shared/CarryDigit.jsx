@@ -1,4 +1,4 @@
-({ column, visible }) {
+export default function CarryDigit({ column, visible }) {
   if (!visible) return null;
   return (
     <span 

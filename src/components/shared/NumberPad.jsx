@@ -1,4 +1,4 @@
-({ onInput, onDelete, onClear }) {
+export default function NumberPad({ onInput, onDelete, onClear }) {
   const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Clear', '0', '⌫'];
 
   const handlePress = (key) => {

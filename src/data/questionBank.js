@@ -99,7 +99,7 @@ export const QUESTION_BANK = [
   {
     id: "Q1_006",
     type: "column_add_hundreds",
-    world: 1,
+    world: 0,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -117,7 +117,7 @@ export const QUESTION_BANK = [
   {
     id: "Q1_007",
     type: "column_add_hundreds",
-    world: 1,
+    world: 0,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -135,7 +135,7 @@ export const QUESTION_BANK = [
   {
     id: "Q1_008",
     type: "column_add_hundreds",
-    world: 1,
+    world: 0,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -153,7 +153,7 @@ export const QUESTION_BANK = [
   {
     id: "Q1_009",
     type: "column_add_hundreds",
-    world: 1,
+    world: 0,
     difficulty: 3,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -171,7 +171,7 @@ export const QUESTION_BANK = [
   {
     id: "Q1_010",
     type: "column_add_hundreds",
-    world: 1,
+    world: 0,
     difficulty: 3,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -194,7 +194,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_001",
     type: "column_add_double",
-    world: 2,
+    world: 1,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -212,7 +212,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_002",
     type: "column_add_double",
-    world: 2,
+    world: 1,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -230,7 +230,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_003",
     type: "column_add_double",
-    world: 2,
+    world: 1,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -248,7 +248,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_004",
     type: "column_add_double",
-    world: 2,
+    world: 1,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -266,7 +266,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_005",
     type: "column_add_double",
-    world: 2,
+    world: 1,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -284,7 +284,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_006",
     type: "column_add_double",
-    world: 3,
+    world: 1,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -302,7 +302,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_007",
     type: "column_add_double",
-    world: 3,
+    world: 1,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -320,7 +320,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_008",
     type: "column_add_double",
-    world: 3,
+    world: 1,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -338,7 +338,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_009",
     type: "column_add_double",
-    world: 3,
+    world: 1,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -356,7 +356,7 @@ export const QUESTION_BANK = [
   {
     id: "Q2_010",
     type: "column_add_double",
-    world: 3,
+    world: 1,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -379,7 +379,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_001",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 1,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -397,7 +397,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_002",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 1,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -415,7 +415,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_003",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 1,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -433,7 +433,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_004",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 2,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -451,7 +451,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_005",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 2,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -469,7 +469,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_006",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 2,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -487,7 +487,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_007",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 2,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -505,7 +505,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_008",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 3,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -523,7 +523,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_009",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 3,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -541,7 +541,7 @@ export const QUESTION_BANK = [
   {
     id: "Q3_010",
     type: "column_sub_hundreds",
-    world: 4,
+    world: 2,
     difficulty: 3,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -564,7 +564,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_001",
     type: "column_sub_double",
-    world: 5,
+    world: 3,
     difficulty: 1,
     operation: "sub",
     regroupType: "double",
@@ -582,7 +582,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_002",
     type: "column_sub_double",
-    world: 5,
+    world: 3,
     difficulty: 1,
     operation: "sub",
     regroupType: "double",
@@ -600,7 +600,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_003",
     type: "column_sub_double",
-    world: 5,
+    world: 3,
     difficulty: 1,
     operation: "sub",
     regroupType: "double",
@@ -618,7 +618,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_004",
     type: "column_sub_double",
-    world: 5,
+    world: 3,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -636,7 +636,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_005",
     type: "column_sub_double",
-    world: 5,
+    world: 3,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -654,7 +654,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_006",
     type: "column_sub_double",
-    world: 5,
+    world: 3,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -672,7 +672,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_007",
     type: "column_sub_double",
-    world: 6,
+    world: 3,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -690,7 +690,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_008",
     type: "column_sub_double",
-    world: 6,
+    world: 3,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -708,7 +708,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_009",
     type: "column_sub_double",
-    world: 6,
+    world: 3,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -726,7 +726,7 @@ export const QUESTION_BANK = [
   {
     id: "Q4_010",
     type: "column_sub_double",
-    world: 6,
+    world: 3,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -749,7 +749,7 @@ export const QUESTION_BANK = [
   {
     id: "Q5_001",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 1,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -758,17 +758,18 @@ export const QUESTION_BANK = [
     correctAnswer: 643,
     questionText: "Look at the equation: 3 [?] 5 + 2 [?] 8 = 643. What are the missing tens digits?",
     visual: "column",
-    options: ["7 and 6", "6 and 5", "8 and 5", "7 and 5"],
+    options: ["7 and 6", "6 and 5", "8 and 4", "7 and 5"],
     hint1: "Look at the ones column: 5 + 8 = 13. Write 3, carry 1 to the tens place.",
     hint2: "In the tens column: [?] + [?] + 1 (carried) = 14. Find the pair that adds up to 13.",
     explanation: "Since 5 + 8 = 13, we carry 1. The tens digits plus the carried 1 must end in 4, which means they sum to 14 (7 + 6 + 1 = 14). The missing digits are 7 and 6.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "7 and 6"
   },
   {
     id: "Q5_002",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -777,17 +778,18 @@ export const QUESTION_BANK = [
     correctAnswer: 843,
     questionText: "Look at the equation: 4 [?] 6 + 3 [?] 7 = 843. What are the missing tens digits?",
     visual: "column",
-    options: ["8 and 5", "7 and 6", "8 and 6", "9 and 4"],
+    options: ["8 and 5", "7 and 5", "8 and 6", "9 and 3"],
     hint1: "Ones: 6 + 7 = 13 (carry 1).",
     hint2: "Tens: [?] + [?] + 1 (carried) = 14. So the missing digits must add up to 13.",
     explanation: "6 + 7 = 13, so carry 1. The tens digits plus 1 equals 14, so they sum to 13. 8 and 5 make 13. The missing digits are 8 and 5.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "8 and 5"
   },
   {
     id: "Q5_003",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -796,17 +798,18 @@ export const QUESTION_BANK = [
     correctAnswer: 782,
     questionText: "Look at the equation: 2 [?] 7 + 4 [?] 5 = 782. What are the missing tens digits?",
     visual: "column",
-    options: ["9 and 8", "8 and 7", "9 by 7", "9 and 9"],
+    options: ["9 and 8", "8 and 7", "9 and 7", "9 and 9"],
     hint1: "Ones: 7 + 5 = 12 (carry 1).",
     hint2: "Tens: [?] + [?] + 1 (carried) = 18. So the missing digits must sum to 17.",
     explanation: "7 + 5 = 12, so carry 1. The tens must add up to 17 because [?] + [?] + 1 = 18. 9 and 8 make 17. The missing digits are 9 and 8.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "9 and 8"
   },
   {
     id: "Q5_004",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -815,17 +818,18 @@ export const QUESTION_BANK = [
     correctAnswer: 841,
     questionText: "Look at the equation: 5 [?] 3 + 2 [?] 8 = 841. What are the missing tens digits?",
     visual: "column",
-    options: ["6 and 7", "5 and 8", "6 and 6", "7 and 7"],
+    options: ["6 and 7", "5 and 7", "6 and 6", "7 and 7"],
     hint1: "Ones: 3 + 8 = 11 (carry 1).",
     hint2: "Tens: [?] + [?] + 1 = 14. The missing digits must sum to 13.",
     explanation: "3 + 8 = 11, so carry 1. The tens digits plus 1 equals 14, so they sum to 13. 6 and 7 make 13. The missing digits are 6 and 7.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "6 and 7"
   },
   {
     id: "Q5_005",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -839,12 +843,13 @@ export const QUESTION_BANK = [
     hint2: "Tens: [?] + [?] = 13. The missing digits must sum to 13.",
     explanation: "No carry from the ones column because 2 + 3 = 5. In the tens column, [?] + [?] = 13. 8 and 5 make 13. The missing digits are 8 and 5.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "8 and 5"
   },
   {
     id: "Q5_006",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -858,12 +863,13 @@ export const QUESTION_BANK = [
     hint2: "Tens: [?] + [?] + 1 = 16. The missing digits must sum to 15.",
     explanation: "4 + 9 = 13, carry 1. In the tens column, [?] + [?] + 1 = 16, which means the missing digits sum to 15. 7 and 8 make 15. The missing digits are 7 and 8.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "7 and 8"
   },
   {
     id: "Q5_007",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 3,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -872,17 +878,18 @@ export const QUESTION_BANK = [
     correctAnswer: 634,
     questionText: "Look at the equation: 4 [?] 1 + 1 [?] 3 = 634. What are the missing tens digits?",
     visual: "column",
-    options: ["8 and 5", "7 and 6", "9 and 4", "8 and 4"],
+    options: ["8 and 5", "7 and 5", "9 and 3", "8 and 4"],
     hint1: "Ones: 1 + 3 = 4 (no carry).",
     hint2: "Tens: [?] + [?] = 13. The missing digits must sum to 13.",
     explanation: "No carry from ones since 1 + 3 = 4. The tens digits [?] + [?] = 13. 8 and 5 sum to 13. The missing digits are 8 and 5.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "8 and 5"
   },
   {
     id: "Q5_008",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -891,17 +898,18 @@ export const QUESTION_BANK = [
     correctAnswer: 662,
     questionText: "Look at the equation: 3 [?] 5 + 2 [?] 7 = 662. What are the missing tens digits?",
     visual: "column",
-    options: ["9 and 6", "8 and 7", "9 and 5", "9 and 7"],
+    options: ["9 and 6", "8 and 6", "9 and 5", "9 and 7"],
     hint1: "Ones: 5 + 7 = 12 (carry 1).",
     hint2: "Tens: [?] + [?] + 1 = 16. The missing digits must sum to 15.",
     explanation: "5 + 7 = 12, carry 1. The tens digits [?] + [?] + 1 = 16, so they must sum to 15. 9 and 6 sum to 15. The missing digits are 9 and 6.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "9 and 6"
   },
   {
     id: "Q5_009",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -910,17 +918,18 @@ export const QUESTION_BANK = [
     correctAnswer: 664,
     questionText: "Look at the equation: 4 [?] 9 + 1 [?] 5 = 664. What are the missing tens digits?",
     visual: "column",
-    options: ["7 and 8", "6 and 9", "7 and 7", "8 and 8"],
+    options: ["7 and 8", "6 and 8", "7 and 7", "8 and 8"],
     hint1: "Ones: 9 + 5 = 14 (carry 1).",
     hint2: "Tens: [?] + [?] + 1 = 16. The missing digits must sum to 15.",
     explanation: "9 + 5 = 14, carry 1. The tens digits [?] + [?] + 1 = 16, so they must sum to 15. 7 and 8 sum to 15. The missing digits are 7 and 8.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "7 and 8"
   },
   {
     id: "Q5_010",
     type: "missing_addend",
-    world: 7,
+    world: 4,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -934,7 +943,8 @@ export const QUESTION_BANK = [
     hint2: "Tens: [?] + [?] + 1 = 18. The missing digits must sum to 17.",
     explanation: "4 + 8 = 12, carry 1. The tens digits [?] + [?] + 1 = 18, so they must sum to 17. 8 and 9 sum to 17. The missing digits are 8 and 9.",
     audioStyle: "question",
-    missingDigits: { t: true }
+    missingDigits: { t: true },
+    correctStr: "8 and 9"
   },
 
   // ==========================================
@@ -944,7 +954,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_001",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -966,7 +976,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_002",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 1,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -988,7 +998,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_003",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -1010,7 +1020,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_004",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -1032,7 +1042,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_005",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -1054,7 +1064,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_006",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -1076,7 +1086,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_007",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -1098,7 +1108,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_008",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -1120,7 +1130,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_009",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -1142,7 +1152,7 @@ export const QUESTION_BANK = [
   {
     id: "Q6_010",
     type: "word_problem_add",
-    world: 8,
+    world: 5,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -1169,7 +1179,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_001",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 1,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -1191,7 +1201,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_002",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 1,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -1213,7 +1223,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_003",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 1,
     operation: "sub",
     regroupType: "double",
@@ -1235,7 +1245,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_004",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -1257,7 +1267,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_005",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -1279,7 +1289,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_006",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -1301,7 +1311,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_007",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -1323,7 +1333,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_008",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -1345,7 +1355,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_009",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -1367,7 +1377,7 @@ export const QUESTION_BANK = [
   {
     id: "Q7_010",
     type: "word_problem_sub",
-    world: 9,
+    world: 6,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -1393,7 +1403,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_001",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 1,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -1413,7 +1423,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_002",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 1,
     operation: "add",
     regroupType: "double",
@@ -1433,7 +1443,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_003",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 1,
     operation: "sub",
     regroupType: "tens_to_hundreds",
@@ -1453,7 +1463,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_004",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -1473,7 +1483,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_005",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 2,
     operation: "add",
     regroupType: "tens_to_hundreds",
@@ -1493,7 +1503,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_006",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 2,
     operation: "sub",
     regroupType: "double",
@@ -1513,7 +1523,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_007",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 2,
     operation: "add",
     regroupType: "double",
@@ -1533,7 +1543,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_008",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -1553,7 +1563,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_009",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 3,
     operation: "add",
     regroupType: "double",
@@ -1573,7 +1583,7 @@ export const QUESTION_BANK = [
   {
     id: "Q8_010",
     type: "true_false",
-    world: 6,
+    world: 7,
     difficulty: 3,
     operation: "sub",
     regroupType: "double",
@@ -1597,7 +1607,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_001",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 1,
     operation: "both",
     regroupType: "double",
@@ -1615,7 +1625,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_002",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 1,
     operation: "both",
     regroupType: "double",
@@ -1633,7 +1643,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_003",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 1,
     operation: "both",
     regroupType: "double",
@@ -1651,7 +1661,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_004",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 2,
     operation: "both",
     regroupType: "double",
@@ -1669,7 +1679,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_005",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 2,
     operation: "both",
     regroupType: "double",
@@ -1687,7 +1697,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_006",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 2,
     operation: "both",
     regroupType: "double",
@@ -1705,7 +1715,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_007",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 2,
     operation: "both",
     regroupType: "double",
@@ -1723,7 +1733,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_008",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 3,
     operation: "both",
     regroupType: "double",
@@ -1741,7 +1751,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_009",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 3,
     operation: "both",
     regroupType: "double",
@@ -1759,7 +1769,7 @@ export const QUESTION_BANK = [
   {
     id: "Q9_010",
     type: "inverse_check",
-    world: 9,
+    world: 8,
     difficulty: 3,
     operation: "both",
     regroupType: "double",

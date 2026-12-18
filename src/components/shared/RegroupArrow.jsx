@@ -1,4 +1,4 @@
-({ from, to, type }) {
+export default function RegroupArrow({ from, to, type }) {
   // from/to: 'o' | 't' | 'h' -> pixel X position of column center in 192px layout
   const COLUMN_X = { o: 160, t: 96, h: 32 }; 
 

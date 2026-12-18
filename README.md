@@ -20,8 +20,7 @@ A React/Vite single-page application that teaches regrouping (carrying and borro
 - **React 19** with hooks
 - **Vite 8** (build tool)
 - **ElevenLabs** pre-recorded narration (120 MP3s) with Web Speech API fallback
-- **localStorage** for session persistence (24-hour TTL)
-- No external state management — pure React `useState`
+- Pure React `useState` session state (resets cleanly on restart)
 
 ## Getting Started
 
@@ -35,6 +34,7 @@ Open [http://localhost:5173](http://localhost:5173).
 ## Build & Preview
 
 ```bash
+npm run lint
 npm run build
 npm run preview
 ```
@@ -74,7 +74,7 @@ src/
 public/
   assets/
     audio/           # 120 pre-recorded MP3s
-    *.png            # Scene images
+    *.png, *.jpg     # Scene and step-by-step diagram images
 ```
 
 ## Audio

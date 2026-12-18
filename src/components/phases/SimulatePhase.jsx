@@ -22,11 +22,20 @@ export default function SimulatePhase({
     setTimeout(() => setActiveStation(stationId), 50);
   };
 
+  const allStationsComplete = simStationsComplete.every(Boolean);
+
   const handleCompleteStationInternal = () => {
     onCompleteStation(activeStation);
+    const updated = simStationsComplete.map((v, i) => (i === activeStation ? true : v));
+    const nextIncomplete = updated.findIndex((done, i) => !done && i !== activeStation);
     if (activeStation < 2) {
       cleanupAudio();
       setTimeout(() => setActiveStation((prev) => prev + 1), 50);
+    } else if (nextIncomplete !== -1) {
+      cleanupAudio();
+      setTimeout(() => setActiveStation(nextIncomplete), 50);
+    } else {
+      handleCompletePhase();
     }
   };
 
@@ -43,9 +52,9 @@ export default function SimulatePhase({
         🧪 Simulation Stations
       </h2>
 
-      <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'nowrap', gap: 'var(--space-md)', flex: 1, overflow: 'hidden' }}>
+      <div className="simulate-layout">
         {/* Station Navigation Sidebar — Unlocked */}
-        <div style={{ flex: '0 0 260px', display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' }}>
+        <div className="simulate-sidebar">
           {[
             { id: 0, title: 'Station 1: Base-10', icon: '🧱' },
             { id: 1, title: 'Station 2: Column', icon: '📝' },
@@ -89,14 +98,21 @@ export default function SimulatePhase({
             type="button"
             onClick={handleCompletePhase}
             className="btn-gold"
-            style={{ marginTop: 'auto', width: '100%', padding: '14px 20px', fontSize: 'clamp(15px, 2.3vh, 19px)', fontWeight: 900 }}
+            style={{
+              marginTop: 'auto',
+              width: '100%',
+              padding: '14px 20px',
+              fontSize: 'clamp(15px, 2.3vh, 19px)',
+              fontWeight: 900,
+              boxShadow: allStationsComplete ? '0 0 24px rgba(250, 204, 21, 0.65)' : undefined,
+            }}
           >
-            Go to Practice Phase! ➔
+            {allStationsComplete ? 'All Done! Go to Practice ➔' : 'Go to Practice Phase! ➔'}
           </button>
         </div>
 
         {/* Station Content */}
-        <div className="glass-panel glass-panel--inset" style={{ flex: 1, minWidth: '300px', display: 'flex', flexDirection: 'column', overflow: 'hidden', padding: 'var(--space-sm)' }}>
+        <div className="glass-panel glass-panel--inset" style={{ flex: 1, minWidth: '280px', display: 'flex', flexDirection: 'column', overflowY: 'auto', overflowX: 'hidden', padding: 'var(--space-sm)' }}>
           {activeStation === 0 && (
             <Base10Station
               audioEnabled={audioEnabled}

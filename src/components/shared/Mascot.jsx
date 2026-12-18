@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function Mascot({ mood = 'idle', className = '' }) {
   // SVG face details depending on mood
   const renderFace = () => {

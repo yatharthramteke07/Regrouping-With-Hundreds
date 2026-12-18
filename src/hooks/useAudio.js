@@ -22,8 +22,6 @@ export function useAudio(audioEnabled) {
  * and cleans up when the page/panel unmounts or changes.
  */
 export function usePageNarration(audioEnabled, narrationKey, segments) {
-  const segmentSignature = segments?.map((s) => `${s.style}:${s.text}`).join('|') ?? '';
-
   useEffect(() => {
     if (!audioEnabled || !segments?.length) return undefined;
 
@@ -32,5 +30,5 @@ export function usePageNarration(audioEnabled, narrationKey, segments) {
     return () => {
       audioManager.stopIfKey(narrationKey);
     };
-  }, [audioEnabled, narrationKey, segmentSignature]);
+  }, [audioEnabled, narrationKey, segments]);
 }

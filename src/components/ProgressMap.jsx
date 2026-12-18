@@ -9,21 +9,8 @@ export default function ProgressMap({ currentPhase, phaseComplete, onSelectPhase
     { id: 'reflect',  label: 'Reflect',  icon: '📜', num: '05' },
   ];
 
-  const currentIndex = phases.findIndex((p) => p.id === currentPhase);
-
   return (
-    <div style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: '8px',
-      padding: '4px 14px',
-      borderRadius: '50px',
-      backgroundColor: 'rgba(18, 12, 45, 0.75)',
-      border: '1.5px solid rgba(255, 255, 255, 0.2)',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.45)',
-      backdropFilter: 'blur(16px)',
-      WebkitBackdropFilter: 'blur(16px)',
-    }}>
+    <div className="progress-map-bar">
       {phases.map((phase, index) => {
         const isActive    = phase.id === currentPhase;
         const isCompleted = phaseComplete ? phaseComplete[phase.id] : false;
@@ -39,7 +26,7 @@ export default function ProgressMap({ currentPhase, phaseComplete, onSelectPhase
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                padding: '4px 8px',
+                padding: '4px 6px',
                 borderRadius: '50px',
                 backgroundColor: 'transparent',
                 border: 'none',
@@ -49,7 +36,6 @@ export default function ProgressMap({ currentPhase, phaseComplete, onSelectPhase
                 outline: 'none',
               }}
             >
-              {/* Number circle */}
               <div style={{
                 width: '22px',
                 height: '22px',
@@ -72,10 +58,9 @@ export default function ProgressMap({ currentPhase, phaseComplete, onSelectPhase
                 {isCompleted ? '✓' : phase.num}
               </div>
 
-              {/* Icon + label */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <span style={{ fontSize: '13px' }}>{phase.icon}</span>
-                <span style={{
+                <span className="progress-map-label" style={{
                   fontSize: '13px',
                   fontWeight: 900,
                   fontFamily: "'Fredoka One', Nunito, sans-serif",
@@ -90,7 +75,6 @@ export default function ProgressMap({ currentPhase, phaseComplete, onSelectPhase
         );
       })}
 
-      {/* Mute button beside nav bar */}
       {onToggleAudio && (
         <button
           type="button"
@@ -120,4 +104,3 @@ export default function ProgressMap({ currentPhase, phaseComplete, onSelectPhase
     </div>
   );
 }
-

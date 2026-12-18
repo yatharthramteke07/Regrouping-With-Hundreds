@@ -1,5 +1,3 @@
-import Mascot from './shared/Mascot';
-
 export default function IntroScreen({ onStart }) {
   // Background floating numbers matching screenshot
   const bgNumbers = [
@@ -23,9 +21,10 @@ export default function IntroScreen({ onStart }) {
       justifyContent: 'space-around',
       height: '100%',
       width: '100%',
-      padding: '0 16px',
+      padding: '12px 16px',
       boxSizing: 'border-box',
-      overflow: 'hidden',
+      overflowY: 'auto',
+      overflowX: 'hidden',
     }}>
       {/* Background floating numbers */}
       <div style={{
@@ -52,32 +51,6 @@ export default function IntroScreen({ onStart }) {
             {b.num}
           </span>
         ))}
-
-        {/* Top right close icon button */}
-        <button
-          type="button"
-          style={{
-            position: 'absolute',
-            top: '20px',
-            right: '20px',
-            width: '36px',
-            height: '36px',
-            borderRadius: '10px',
-            backgroundColor: '#0284c7',
-            border: 'none',
-            color: '#ffffff',
-            fontSize: '18px',
-            fontWeight: 900,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(2, 132, 199, 0.4)',
-            pointerEvents: 'auto',
-          }}
-        >
-          ✕
-        </button>
       </div>
 
       {/* Main Content (Z-Index 1 above floating numbers) */}
